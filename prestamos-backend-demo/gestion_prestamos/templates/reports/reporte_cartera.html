@@ -1,0 +1,224 @@
+{# templates/reports/reporte_cartera.html #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Cartera</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 20px;
+        }
+
+        body {
+            font-family: "Arial", sans-serif;
+            font-size: 9px;
+            color: #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            max-height: 60px;
+        }
+
+        .title h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            table-layout: auto;
+
+        }
+        
+
+        th, td {
+            padding: 4px;
+            border: 1px solid #ccc;
+            text-align: right;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        td.text {
+            text-align: left;
+        }
+
+        .total-general {
+            font-weight: bold;
+            background-color: #d1fae5;
+        }
+        .table-glosario {
+            width: 25%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .table-glosario thead th {
+            font-weight: bold;
+            text-align: left;
+        }
+        .table-glosario tbody td {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <img src="{{ logo_url }}" alt="Logo">
+    <div class="title">
+        <h1>Reporte de Cartera</h1>
+        <p><strong>Fideicomiso:</strong> {{ fideicomiso.razon_social }}</p>
+        <p><strong>Fecha de Corte:</strong> {{ fecha_corte|date:"d/m/Y" }}</p>
+    </div>
+</div>
+
+<h1>Tabla de Datos</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+
+        <th>FP</th>
+        <th>FD</th>
+
+        <th>PRÉSTAMO</th>
+        <th>K</th>
+        <th>I</th>
+        <th>TOTAL (K + I)</th>
+        <th>K ABONADO</th>
+        <th>I ABONADO</th>
+
+        <th>TOTAL ABONADO</th>
+        <th>SALDO K</th>
+
+        <th>SALDO I</th>
+        <th>SALDO (K + I)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for fila in cartera_data %}
+        <tr>
+            <td class="text">{{ fila.identificacion }}</td>
+            <td class="text">{{ fila.nombre_completo }}</td>
+            <td class="text">{{ fila.fecha_pagare }}</td>
+            <td class="text">{{ fila.fecha_desembolso }}</td>
+
+            <td>{{ fila.numero_prestamo }}</td>
+            <td>${{ fila.monto_capital|floatformat:2 }}</td>
+            <td>${{ fila.monto_interes|floatformat:2 }}</td>
+            <td>${{ fila.total_prestamo|floatformat:2 }}</td>
+            <td>${{ fila.capital_abonado|floatformat:2 }}</td>
+            <td>${{ fila.interes_abonado|floatformat:2 }}</td>
+            <td>${{ fila.total_abonado|floatformat:2 }}</td>
+            <td>${{ fila.saldo_capital|floatformat:2 }}</td>
+            <td>${{ fila.saldo_interes|floatformat:2 }}</td>
+            <td>${{ fila.saldo_total|floatformat:2 }}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="11" class="text">No hay préstamos para mostrar.</td>
+        </tr>
+    {% endfor %}
+    {% if totales %}
+        <tfoot>
+        <tr class="total-general">
+            <td colspan="5" class="text-left">TOTALES</td>
+            <td>${{ totales.monto_capital|floatformat:2 }}</td>
+            <td>${{ totales.monto_interes|floatformat:2 }}</td>
+            <td>${{ totales.total_prestamo|floatformat:2 }}</td>
+            <td>${{ totales.capital_abonado|floatformat:2 }}</td>
+            <td>${{ totales.interes_abonado|floatformat:2 }}</td>
+            <td>${{ totales.total_abonado|floatformat:2 }}</td>
+            <td>${{ totales.saldo_capital|floatformat:2 }}</td>
+            <td>${{ totales.saldo_interes|floatformat:2 }}</td>
+            <td>${{ totales.saldo_total|floatformat:2 }}</td>
+        </tr>
+        </tfoot>
+    {% endif %}
+    </tbody>
+</table>
+<h1>Glosario de Columnas</h1>
+<table class="table-glosario">
+  <thead>
+    <tr>
+      <th>Columna</th>
+      <th>Significado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ID</td>
+      <td>Identificacion</td>
+    </tr>
+    <tr>
+      <td>NOMBRE</td>
+      <td>Nombre del cliente</td>
+    </tr>
+    <tr>
+      <td>FP</td>
+      <td>Fecha de Pagaré</td>
+    </tr>
+    <tr>
+      <td>FD</td>
+      <td>Fecha de desembolso</td>
+    </tr>
+    <tr>
+      <td>PRESTAMO</td>
+      <td>Identificacion del prestamo</td>
+    </tr>
+    <tr>
+      <td>K</td>
+      <td>Capital</td>
+    </tr>
+    <tr>
+      <td>I</td>
+      <td>Interés</td>
+    </tr>
+    <tr>
+      <td>TOTAL (K + I)</td>
+      <td>Suma del capital e interés</td>
+    </tr>
+    <tr>
+      <td>K ABONADO</td>
+      <td>Capital que ha sido abonado</td>
+    </tr>
+    <tr>
+      <td>I ABONADO</td>
+      <td>Interés que ha sido abonado</td>
+    </tr>
+    <tr>
+      <td>TOTAL ABONADO</td>
+      <td>Suma de k Abonado e i Abonado</td>
+    </tr>
+    <tr>
+      <td>SALDO K</td>
+      <td>Capital pendiente por pagar</td>
+    </tr>
+    <tr>
+      <td>SALDO I</td>
+      <td>Interés pendiente por pagar</td>
+    </tr>
+    <tr>
+      <td>SALDO K + I</td>
+      <td>Suma de SALDO K y SALDO I</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

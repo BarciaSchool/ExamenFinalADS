@@ -1,0 +1,22 @@
+# Archivos de entorno virtual
+venv/
+__pycache__/
+
+# Archivos de configuración del IDE (si usas alguno)
+.vscode/
+.idea/
+
+# Archivos de base de datos
+db.sqlite3
+
+# Archivos de configuración de Python
+*.pyc
+*.pyo
+
+# Archivos de configuración de Django
+*.log
+
+.venv/
+/.venv/
+
+.env

@@ -1,0 +1,74 @@
+[
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 1,
+    "fields": {
+      "nombre": "PAGO INTERES",
+      "descripcion": "PAGO DE INTERESES",
+      "prefijo": "INT",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  },
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 2,
+    "fields": {
+      "nombre": "DESEMBOLSO",
+      "descripcion": "DESEMBOLSO DE PRESTAMOS",
+      "prefijo": "DES",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  },
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 3,
+    "fields": {
+      "nombre": "PAGO CAPITAL",
+      "descripcion": "PAGO DE CAPITAL",
+      "prefijo": "CAP",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  },
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 4,
+    "fields": {
+      "nombre": "PAGO DE MORA",
+      "descripcion": "PAGO DE MORA",
+      "prefijo": "MOR",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  },
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 5,
+    "fields": {
+      "nombre": "PROVISION INTERES",
+      "descripcion": "Provision de Interés",
+      "prefijo": "PRV",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  },
+  {
+    "model": "contabilidad.tipoasiento",
+    "pk": 6,
+    "fields": {
+      "nombre": "ASIENTO DE DESCUENTO",
+      "descripcion": "Asiento de descuento",
+      "prefijo": "DCT",
+      "ultimo_numero": 0,
+      "cuentas_debe": [],
+      "cuentas_haber": []
+    }
+  }
+]

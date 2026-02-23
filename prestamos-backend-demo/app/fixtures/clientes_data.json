@@ -1,0 +1,48 @@
+[
+{
+  "model": "clientes.fideicomiso",
+  "pk": 1,
+  "fields": {
+    "razon_social": "FIDEICOMISO INICIAL",
+    "ruc": "0999999999001",
+    "descripcion": "Fideicomiso Prueba.",
+    "fecha_creacion": "2025-04-10",
+    "constituyentes": [],
+    "beneficiarios": []
+  }
+},
+
+{
+  "model": "clientes.identificacion",
+  "pk": 1,
+  "fields": {
+    "nombre": "RUC",
+    "activo": true
+  }
+},
+{
+  "model": "clientes.identificacion",
+  "pk": 2,
+  "fields": {
+    "nombre": "CEDULA",
+    "activo": true
+  }
+},
+{
+  "model": "clientes.empresa",
+  "pk": 1,
+  "fields": {
+    "ruc": "0919772707001",
+    "razon_social": "Razon de Prueba",
+    "correo": "a@a.com"
+  }
+},
+{
+  "model": "clientes.actividadeconomica",
+  "pk": 1,
+  "fields": {
+    "nombre": "ACTIVIDAD DE PRUEBA",
+    "activo": true
+  }
+}
+]

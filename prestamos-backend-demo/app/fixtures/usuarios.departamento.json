@@ -1,0 +1,23 @@
+[
+{
+  "model": "usuarios.departamento",
+  "pk": 1,
+  "fields": {
+    "nombre": "Contabilidad"
+  }
+},
+{
+  "model": "usuarios.departamento",
+  "pk": 2,
+  "fields": {
+    "nombre": "Gerencia"
+  }
+},
+{
+  "model": "usuarios.departamento",
+  "pk": 3,
+  "fields": {
+    "nombre": "Negocios"
+  }
+}
+]

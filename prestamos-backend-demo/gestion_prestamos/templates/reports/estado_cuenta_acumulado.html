@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+{% load l10n %}
+{% block content %}
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap">
+            <div class="mb-2">
+                {% if logo_url %}<img src="{{ logo_url }}" alt="Logo de la empresa" style="max-height:60px">{% endif %}
+            </div>
+            <div class="text-right mb-2">
+                <h3 class="mb-0">Estado de Cuenta (Acumulado)</h3>
+                <p class="mb-1">
+                    <strong>Cliente:</strong> {{ cliente.nombre }} {{ cliente.apellido }}
+                </p>
+                <p class="mb-1">
+                    <strong>Período:</strong>
+                    {{ inicio_periodo|date:"d/m/Y" }} &mdash; {{ fin_periodo|date:"d/m/Y" }}
+                </p>
+                <p class="mb-0 text-muted">
+                    <strong>Saldo anterior al {{ fecha_corte|date:"d/m/Y" }}:</strong>
+                    ${{ saldo_anterior|floatformat:2|localize }}
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Resumen de Préstamos -->
+    <h5 class="mt-2 mb-2">Resumen de Préstamos</h5>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover table-bordered table-striped text-center align-middle">
+            <thead class="thead-dark">
+                <tr>
+                    <th>#</th>
+                    <th>ID Externo</th>
+                    <th>Monto Original</th>
+                    <th>Fecha de Concesión</th>
+                    <th>Saldo Actual</th>
+                    <th>Valor Cuota</th>
+                    <th>Capital Amortizado</th>
+                    <th>Interés Actual</th>
+                    <th>Mora Actual</th>
+                    <th>Cuota Actual</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in resumen_prestamos %}
+                    <tr>
+                        <td class="text-nowrap">{{ forloop.counter }}</td>
+                        <td class="text-nowrap">{{ p.id_externo|default:"—" }}</td>
+                        <td class="text-right">${{ p.monto_inicial|floatformat:2|localize }}</td>
+                        <td class="text-nowrap">{{ p.fecha_inicio|date:"d/m/Y" }}</td>
+                        <td class="text-right">
+                            <span class="{% if p.saldo_actual < 0 %}text-danger{% endif %}">${{ p.saldo_actual|floatformat:2|localize }}</span>
+                        </td>
+                        <td class="text-right">${{ p.valor_cuota|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.saldo_k_periodo|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.saldo_i_periodo|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.mora_actual|floatformat:2|localize }}</td>
+                        <td class="text-nowrap">{{ p.cuota_actual }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10" class="text-center text-muted">No existen préstamos para el período.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="font-weight-bold bg-light">
+                    <td colspan="2" class="text-right">Totales</td>
+                    <td class="text-right">${{ reporte_totales.monto_inicial|floatformat:2|localize }}</td>
+                    <td></td>
+                    <td class="text-right">
+                        <span class="{% if reporte_totales.saldo_actual < 0 %}text-danger{% endif %}">
+                            ${{ reporte_totales.saldo_actual|floatformat:2|localize }}
+                        </span>
+                    </td>
+                    <td></td>
+                    <td class="text-right">${{ reporte_totales.saldo_capital_periodo|floatformat:2|localize }}</td>
+                    <td class="text-right">${{ reporte_totales.saldo_interes_periodo|floatformat:2|localize }}</td>
+                    <td class="text-right">${{ reporte_totales.mora_actual|floatformat:2|localize }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <!-- Resumen de Pagos -->
+    <h5 class="mt-4 mb-2">Resumen de Pagos del Período</h5>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover table-bordered text-center align-middle">
+            <thead class="thead-dark">
+                <tr>
+                    <th>#</th>
+                    <th>ID Externo</th>
+                    <th>Capital Pagado</th>
+                    <th>Interés Pagado</th>
+                    <th>Mora Pagada</th>
+                    <th>Total Pagado</th>
+                    <th>Núm. Pagos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in resumen_pagos %}
+                    <tr>
+                        <td class="text-nowrap">{{ forloop.counter }}</td>
+                        <td class="text-nowrap">{{ p.id_externo|default:"—" }}</td>
+                        <td class="text-right">${{ p.capital_pagado|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.interes_pagado|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.mora_pagada|floatformat:2|localize }}</td>
+                        <td class="text-right">${{ p.total_pagado|floatformat:2|localize }}</td>
+                        <td class="text-nowrap">{{ p.num_pagos }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No hay pagos registrados en el período.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="font-weight-bold bg-light">
+                    <td colspan="2" class="text-right">Totales</td>
+                    <td class="text-right">${{ totales_pagos.capital|floatformat:2|localize }}</td>
+                    <td class="text-right">${{ totales_pagos.interes|floatformat:2|localize }}</td>
+                    <td class="text-right">${{ totales_pagos.mora|floatformat:2|localize }}</td>
+                    <td class="text-right">${{ totales_pagos.total|floatformat:2|localize }}</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <!-- Saldo total actual -->
+    <div class="mt-3">
+        <h4 class="text-right">
+            Saldo total actual:
+            <span class="{% if saldo_total < 0 %}text-danger{% else %}text-primary{% endif %}">
+                ${{ saldo_total|floatformat:2|localize }}
+            </span>
+        </h4>
+    </div>
+    {# === Gráfico + Totales en la misma row, 2 cols (col-6 cada uno) === #}
+    <div class="row mt-4">
+        <div class="col-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title mb-3">Distribución de capital pendiente</h5>
+                    {% if pie_chart %}
+                        <img src="{{ pie_chart }}"
+                             alt="Gráfico de pastel de capital"
+                             class="img-fluid" />
+                    {% else %}
+                        <div class="text-muted small">Sin gráfico disponible.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-center">Totales Generales</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Monto Inicial</span>
+                            <span>${{ reporte_totales.monto_inicial|floatformat:2|localize }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Saldo Actual</span>
+                            <span class="{% if reporte_totales.saldo_actual < 0 %}text-danger{% endif %}">
+                                ${{ reporte_totales.saldo_actual|floatformat:2|localize }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Capital en Período</span>
+                            <span>${{ reporte_totales.saldo_capital_periodo|floatformat:2|localize }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Mora Total</span>
+                            <span>${{ reporte_totales.mora_actual|floatformat:2|localize }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

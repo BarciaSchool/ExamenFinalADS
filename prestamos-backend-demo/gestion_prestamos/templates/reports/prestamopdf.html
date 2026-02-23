@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Préstamo - PDF</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 1.5cm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 0 1.5cm 0 1.5cm;
+            color: #222;
+        }
+
+        .title {
+            text-align: center;
+            color: #1967d2;
+            margin-bottom: 0.5cm;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 0.3cm;
+        }
+
+        .info-section, .table-amortization {
+            width: 100%;
+            margin-bottom: 0.6cm;
+        }
+
+        .info-section p {
+            margin: 0.08cm 0;
+            font-size: 12px;
+        }
+
+        .badge {
+            border-radius: 0.25em;
+            padding: 0.15em 0.5em;
+            font-size: 10px;
+            color: #fff;
+            display: inline-block;
+        }
+
+        .bg-success {
+            background: #28a745 !important;
+        }
+
+        .bg-warning {
+            background: #ffc107 !important;
+            color: #222 !important;
+        }
+
+        .bg-danger {
+            background: #dc3545 !important;
+        }
+
+        .bg-secondary {
+            background: #6c757d !important;
+        }
+
+        .bg-primary {
+            background: #1967d2 !important;
+        }
+
+        table.table-amortization {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 10.5px;
+        }
+
+        .table-amortization th, .table-amortization td {
+            border: 1px solid #dee2e6;
+            padding: 4px 3px;
+        }
+
+        .table-amortization th {
+            background: #1967d2;
+            color: #fff;
+        }
+
+        .yellow-col {
+            background-color: #fff9c4;
+        }
+
+        .green-col {
+            background-color: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .mt-2 {
+            margin-top: 0.2cm;
+        }
+
+        .mt-4 {
+            margin-top: 0.4cm;
+        }
+
+        .logo {
+            height: 55px;
+            margin-bottom: 0.15cm;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #1967d2;
+            margin: 0.3cm 0;
+        }
+    </style>
+</head>
+<body>
+{% if logo_url %}
+    <div class="text-center">
+        <img src="{{ logo_url }}" class="logo">
+    </div>
+{% endif %}
+
+<h1 class="title">
+    Detalle del Préstamo
+</h1>
+
+<div class="sub-title">
+    Fecha de generación: {{ today|date:"d/m/Y" }}
+</div>
+<hr>
+
+<!-- Información del Préstamo -->
+<div class="info-section">
+    {% if prestamo.id_externo %}
+        <p><strong>ID externo:</strong> {{ prestamo.id_externo }}</p>
+    {% endif %}
+    <p>
+        <strong>RUC Fideicomiso:</strong> {{ prestamo.cliente.fideicomiso.ruc }}
+    </p>
+    <p>
+        <strong>Fideicomiso:</strong> {{ prestamo.cliente.fideicomiso.razon_social }}
+    </p>
+    <p><strong>Cliente:</strong> {{ prestamo.cliente }}</p>
+    <p><strong>Monto Inicial:</strong> ${{ prestamo.monto_inicial }}</p>
+    <p><strong>Tasa de Interés Anual:</strong> {{ prestamo.tasa_interes_anual }}%</p>
+    <p><strong>Plazo:</strong> {{ prestamo.plazo_meses }} meses</p>
+    <p><strong>Fecha de Inicio:</strong> {{ prestamo.fecha_inicio|date:"d/m/Y" }}</p>
+    <p><strong>Total a pagar:</strong> ${{ prestamo.saldo_pendiente }}</p>
+    <p>
+        <strong>Estado:</strong>
+        <span class="badge
+                {% if prestamo.estado == 'PAGADO' %} bg-success
+                {% elif prestamo.estado == 'ACTIVO' %} bg-warning
+                {% else %} bg-danger
+                {% endif %}">
+                {{ prestamo.get_estado_display }}
+            </span>
+    </p>
+</div>
+
+<h2 class="mt-2 text-center">Tabla de Amortización</h2>
+<table class="table-amortization text-center">
+    <thead>
+    <tr>
+        <th># Cuota</th>
+        <th>F. Vencimiento</th>
+        <th>Saldo Inicial</th>
+        <th>Cuota</th>
+        <th>Interés</th>
+        {% comment %} <th>Interés Pagado</th> {% endcomment %}
+        <th>Capital Amortizado</th>
+        {% comment %} <th>Capital Pagado</th> {% endcomment %}
+        <th>Mora</th>
+        {% comment %} <th>Mora Pagada</th> {% endcomment %}
+        {% comment %} <th>Saldo Pend. Estimado</th> {% endcomment %}
+        <th>Saldo Pend. Real</th>
+        <th>Estado</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for cuota in cuotas %}
+        <tr>
+            <td class="text-center">{{ cuota.numero_cuota }}</td>
+            <td class="text-center">{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</td>
+            <td class="yellow-col text-center">${{ cuota.saldo_inicial }}</td>
+            <td class="yellow-col text-center">${{ cuota.cuota }}</td>
+            <td class="yellow-col text-center">${{ cuota.interes_actual }}</td>
+            {% comment %} <td class="green-col text-center">${{ cuota.interes_pagado }}</td> {% endcomment %}
+            <td class="yellow-col text-center">${{ cuota.capital_amortizado }}</td>
+            {% comment %} <td class="green-col text-center">${{ cuota.capital_pagado }}</td> {% endcomment %}
+            <td class="yellow-col text-center">${{ cuota.penalidad }}</td>
+            {% comment %} <td class="green-col text-center">${{ cuota.penalidad_pagado }}</td> {% endcomment %}
+            {% comment %} <td class="yellow-col text-center">${{ cuota.saldo_pendiente_estimado }}</td> {% endcomment %}
+            <td class="green-col text-center">${{ cuota.saldo_pendiente }}</td>
+            <td class="text-center">
+                        <span class="badge
+                            {% if cuota.estado == 'PENDIENTE' %} bg-warning
+                            {% elif cuota.estado == 'PAGADA' %} bg-success
+                            {% else %} bg-secondary
+                            {% endif %}">
+                            {{ cuota.estado }}
+                        </span>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="13" class="text-center text-muted">No hay cuotas generadas</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

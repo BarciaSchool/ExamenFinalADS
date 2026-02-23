@@ -1,0 +1,40 @@
+1. ingresar a prestamos-backend-demo y crear un venv de python.
+
+python -m venv .venv
+
+2. activar el venv
+
+.venv/scripts/activate
+
+3. instalar dependencias
+pip install -r "requirements.txt"
+
+4. ejecutar migraciones
+
+python manage.py migrate
+
+5. ejecutar carga inicial de datos.
+
+python manage.py load_initial_data
+
+6. crear super usuario
+
+python manage.py createsuperuser
+
+7. correr el servidor
+
+python manage.py runserver.
+
+8. ingresar a prestamos-frontend-demo
+
+9. Previamente debe haberse instalado NODE.
+
+10. instalar dependendencias.
+
+npm install
+
+11. correr proyecto.
+npm run dev
+
+12. ingresar a localhost:3000
+13. iniciar sesión con el superuser creado.

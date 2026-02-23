@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load utils %}
+{% block extra_css %}
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme@x.x.x/dist/select2-bootstrap4.min.css">
+
+{% endblock %}
+{% block content %}
+    <div class="container mt-4">
+        <h3>Generar Estado de Cuenta Mensual</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="cliente">Cliente</label>
+                    <select id="cliente" name="cliente" class="form-control select2" required>
+                        <option value="">Seleccione un cliente</option>
+                        {% for c in clientes %}
+                            <option value="{{ c.id }}">{{ c.nombre }} {{ c.apellido }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="mes">Mes</label>
+                    <select name="mes" class="form-control" required>
+                        {% for i, nombre_mes in meses %}
+                            <option value="{{ i }}" {% if i == hoy.month %}selected{% endif %}>{{ nombre_mes }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group col-md-3">
+                    <label for="anio">Año</label>
+                    <input type="number"
+                           name="anio"
+                           class="form-control"
+                           value="{{ hoy.year }}"
+                           required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Generar PDF</button>
+        </form>
+    </div>
+
+¿    {% block extra_js %}
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+                crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('.select2').select2({
+                    theme: 'bootstrap4',
+                    placeholder: "Seleccione un cliente",
+                    allowClear: true,
+                    width: '100%'
+                });
+            });
+        </script>
+    {% endblock %}
+
+
+
+
+{% endblock content %}

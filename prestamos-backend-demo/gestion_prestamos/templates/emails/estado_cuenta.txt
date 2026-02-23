@@ -1,0 +1,10 @@
+Hola {{ cliente.nombre }} {{ cliente.apellido }},
+
+Adjuntamos tu estado de cuenta de {{ mes_nombre }} {{ anio }}.
+
+Resumen:
+- Saldo inicial: {{ resumen.saldo_inicial }}
+- Movimientos: {{ resumen.total_movimientos }}
+- Saldo final: {{ resumen.saldo_final }}
+
+{{ empresa_nombre }}

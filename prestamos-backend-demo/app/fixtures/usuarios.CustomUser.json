@@ -1,0 +1,25 @@
+[
+{
+  "model": "usuarios.customuser",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$w7J7XF9H8e3q3YSfbQqX2q$bBQEo8YYGNvXGCvutNBOcF1krAz4Phq+9CIJvqWXwgI=",
+    "last_login": "2025-07-09T17:31:54.291Z",
+    "is_superuser": true,
+    "username": "administrador",
+    "first_name": "admin",
+    "last_name": "admin",
+    "email": "abarcia@a.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-04-10T23:37:15Z",
+    "cedula_identidad": "9999999999",
+    "cargo": null,
+    "departamento": null,
+    "role": "admin",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+
+]

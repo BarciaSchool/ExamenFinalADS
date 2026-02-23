@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <p>Hola {{ cliente.nombre }} {{ cliente.apellido }},</p>
+        <p>
+            Adjuntamos tu estado de cuenta de <b>{{ mes_nombre }} {{ anio }}</b>.
+        </p>
+        <p>
+            Resumen: saldo inicial {{ resumen.saldo_inicial }}, movimientos {{ resumen.total_movimientos }}, saldo final {{ resumen.saldo_final }}.
+        </p>
+        <p>
+            Saludos,
+            <br>
+            {{ empresa_nombre }}
+        </p>
+    </body>
+</html>
